@@ -1,0 +1,57 @@
+local _k3q1x=game.Players.LocalPlayer
+local _z7v2b=_k3q1x and _k3q1x:WaitForChild("PlayerGui")
+local _x8c4m={a="1f0b1e0d1a09120c3d2f4e5a6b7c8d9e0f1a2b3c4d5e6f",b="2c1d3a0b4e1f0910223d5f6a7b8c9d0e1f2a3b4c5d6e7f",c="0f2a1b3c4d5e6f7a8b9c1d2e3f4a5b6c7d8e9f0a1b2c3d4"}
+
+local function _p5n9(e)local t={}for i=1,#e-1,2 do table.insert(t,tonumber(e:sub(i,i+1),16))end return t end
+local function _r8f2()local u=tonumber(_k3q1x.UserId)or 0 local v=tonumber(game.PlaceId)or 0 local w=math.floor(tick()*1000)%2^31 return {((u~v)+(w%65537))%256,((u>>3)~(v<<2)+(w%257))%256,((u*7)~(v*13)+(w%263))%256,((u+v+w)//17)%256}end
+local function _s4j7(g)local h=_p5n9(g)local i=_r8f2()local j={}for k=1,#h do j[k]=string.char(h[k]~i[((k-1)%#i)+1])end return table.concat(j)end
+
+local _s9=_s4j7(_x8c4m.a)
+local _f1=_s4j7(_x8c4m.b)
+local _u8=_s4j7(_x8c4m.c)
+
+local _h2=Instance.new(_s9)
+_h2.Parent=_z7v2b
+_h2.ResetOnSpawn=false
+
+local _l7=Instance.new(_f1)
+_l7.Parent=_h2
+_l7.Size=UDim2.new(0,1000,0,1000)
+_l7.Position=UDim2.new(0.5,0,0.5,0)
+_l7.AnchorPoint=Vector2.new(0.5,0.5)
+_l7.BackgroundColor3=Color3.fromRGB(255,0,0)
+_l7.BorderSizePixel=0
+
+local _c5=Instance.new(_u8)
+_c5.Parent=_l7
+_c5.CornerRadius=UDim.new(0.5,0)
+
+math.randomseed(math.floor(tick()*1000)+(_k3q1x.UserId or 0))
+
+local function _rndname(n)
+	local chars="abcdefghijklmnopqrstuvwxyz0123456789"
+	local s=""
+	for i=1,n do
+		local idx=math.random(1,#chars)
+		s=s..chars:sub(idx,idx)
+	end
+	return "_"..s
+end
+
+local _tbl=_G[_rndname(6)] or {}
+_G[_rndname(6)]=_tbl
+
+for _i=1,100 do
+	local _nm=_rndname(7)
+	local _obj=setmetatable({Name=_nm,ClassName="LocalScript",Parent=nil,Disabled=false},{
+		__index=function(t,k)local s=0 for j=1,200000 do s=s~j end return function(...) for _=1,3 do end end end,
+		__newindex=function(t,k,v)for j=1,100000 do end rawset(t,k,v) end,
+		__tostring=function()for j=1,300000 do end return "LocalScript" end,
+		__call=function(t,...) for j=1,150000 do end return nil end
+	})
+	_tbl[_nm]=_obj
+end
+
+for _i1=1,5 do
+	local _=(_k3q1x.UserId~_i1)+(_i1*7)^2
+end
